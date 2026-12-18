@@ -68,6 +68,19 @@
  .ccl-pr{padding-top:4px;gap:4px}
 }
 </style>
+<style>
+[role=dialog]{overflow-y:auto}
+[role=dialog]>div{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain}
+@media (max-width:639px){
+ [role=dialog]{padding:8px!important;align-items:flex-start!important}
+ [role=dialog]>div{padding:12px!important}
+ [role=dialog] .mt-5,[role=dialog] .mt-6{margin-top:10px!important}
+ [role=dialog] .mt-2{margin-top:6px!important}
+ [role=dialog] .space-y-2>*+*{margin-top:6px!important}
+ [role=dialog] button.w-full{padding:8px 12px!important}
+ [role=dialog]>div>div:last-child{position:sticky;bottom:-12px;background:inherit;padding:8px 0 4px;z-index:2}
+}
+</style>
 </head>
   <body class="bg-[#F6F7F9] text-slate-900 dark:bg-[#0E131B] dark:text-slate-100 antialiased">
     <div id="root"></div>
