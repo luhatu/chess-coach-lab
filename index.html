@@ -81,6 +81,31 @@
  [role=dialog]>div>div:last-child{position:sticky;bottom:-12px;background:inherit;padding:8px 0 4px;z-index:2}
 }
 </style>
+<style>
+.ccl-pick{max-width:420px;margin:0 auto;padding:28px 16px;display:flex;flex-direction:column;gap:10px;min-height:100vh;background:#F6F7F9;color:#0f172a}
+.ccl-pick h1{font-size:24px;font-weight:700}.ccl-pick p{font-size:16px;color:#475569}
+.ccl-pcard{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;text-align:left;min-height:64px}
+.ccl-pcard.last{border-color:#1d4ed8;box-shadow:0 0 0 2px #bfdbfe}
+.ccl-pcard i{width:42px;height:42px;border-radius:50%;color:#fff;font-style:normal;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.ccl-pcard span{display:flex;flex-direction:column}.ccl-pcard b{font-size:18px}.ccl-pcard small{color:#64748b;font-size:13px}
+.ccl-in{width:100%;min-height:42px;border:1px solid #cbd5e1;border-radius:9px;padding:0 10px;font-size:16px;margin:4px 0 6px;background:#fff;color:#0f172a}
+.ccl-chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 9px;border:1px solid #cbd5e1;border-radius:999px;font-size:13px;background:#fff;color:#0f172a}
+.ccl-chip i{width:12px;height:12px;border-radius:50%}.ccl-chip span{color:#64748b}
+.dark .ccl-chip{background:#1e293b;color:#f1f5f9;border-color:#334155}
+.ccl-ov{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.5);display:flex;align-items:flex-start;justify-content:center;padding:10px;overflow-y:auto}
+.ccl-box{background:#fff;color:#0f172a;border-radius:14px;padding:14px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:6px}
+.ccl-box h2{font-size:20px;font-weight:700}
+.ccl-sel2{display:flex}
+.ccl-sel2 select{border:0;background:transparent;font-weight:700;font-size:13px;color:inherit;max-width:100%;padding:0;min-height:20px}
+.ccl-lv{display:none!important}
+.ccl-rc svg{margin:6px 0}
+[role=dialog] .space-y-2{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px}
+[role=dialog] .space-y-2>*{margin-top:0!important;text-align:center!important;padding:6px 2px!important}
+[role=dialog] .space-y-2>:first-child{grid-column:1/-1;text-align:left!important}
+[role=dialog] .space-y-2>:not(:first-child) .text-xs{font-size:10px!important;line-height:1.1}
+@media (max-width:639px){.ccl-sel2{flex-direction:column}.ccl-chip{padding:0 7px;gap:4px}}
+</style>
+<style>.ccl-rc{margin:8px 12px 0}@media (min-width:1024px){.ccl-rc{max-width:900px;margin:8px auto 0}}</style>
 </head>
   <body class="bg-[#F6F7F9] text-slate-900 dark:bg-[#0E131B] dark:text-slate-100 antialiased">
     <div id="root"></div>
@@ -11320,6 +11345,7 @@ Error generating stack: ` + e4.message + `
     async chooseBotMove(e2, t2) {
       let n2 = new z(e2), r2 = n2.moves({ verbose: true });
       if (r2.length === 0) throw Error(`Kh\xF4ng c\xF2n n\u01B0\u1EDBc \u0111i h\u1EE3p l\u1EC7.`);
+      { let lv = t2 === `auto` ? `e` + cclSuggest() : t2, mm = /^e(\d+)$/.exec(lv); if (mm) return await cclEloMove(this, e2, n2, r2, +mm[1]); }
       if (t2 === `basic`) {
         let t3 = await this.evaluatePosition(e2, { depth: 6, movetimeMs: 420, multiPv: 3, skillLevel: 2 }), i3 = t3.lines.map((e3) => ({ uci: e3.pvUci[0], scoreWhiteCp: e3.scoreWhiteCp })).filter((e3) => !!e3.uci);
         if (i3.length === 0) return t3.bestMoveUci || `${r2[0].from}${r2[0].to}`;
@@ -11447,7 +11473,7 @@ Error generating stack: ` + e4.message + `
     }, disabled: t2 === null, title: `Xem n\u01B0\u1EDBc sau`, "aria-label": `Xem n\u01B0\u1EDBc sau`, className: `inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800`, children: (0, B.jsx)(qi, { className: `h-3.5 w-3.5` }) }), (0, B.jsx)(`button`, { type: `button`, onClick: a2, title: `L\u1EADt b\xE0n c\u1EDD`, "aria-label": `L\u1EADt b\xE0n c\u1EDD`, className: `inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800`, children: (0, B.jsx)(Hi, { className: `h-3.5 w-3.5` }) }), (0, B.jsx)(`button`, { type: `button`, onClick: o2, disabled: n2 === `BOT_THINKING` || n2 === `ANALYZING` || e2.length === 0, title: `Ch\u01A1i l\u1EA1i t\u1EEB \u0111\u1EA7u`, "aria-label": `Ch\u01A1i l\u1EA1i t\u1EEB \u0111\u1EA7u`, className: `inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800`, children: (0, B.jsx)(na, { className: `h-3.5 w-3.5` }) })] })] }), t2 !== null && (0, B.jsxs)(`div`, { className: `mt-1.5 flex items-center justify-between gap-2 rounded-lg bg-blue-50 px-2 py-1 text-xs text-blue-900 dark:bg-blue-950/40 dark:text-blue-200`, children: [(0, B.jsx)(`span`, { children: `\u0110ang xem n\u01B0\u1EDBc c\u0169` }), (0, B.jsx)(`button`, { type: `button`, onClick: c2, className: `font-semibold underline hover:no-underline`, children: `Hi\u1EC7n t\u1EA1i` })] }), t2 === null && n2 === `ANALYZING` && (0, B.jsxs)(`div`, { className: `mt-1.5 flex items-center justify-between gap-2 rounded-lg bg-slate-100 px-2 py-1 text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-200`, children: [(0, B.jsxs)(`span`, { className: `inline-flex items-center gap-1.5`, children: [(0, B.jsx)($i, { className: `h-3.5 w-3.5 animate-spin text-blue-700 dark:text-blue-400` }), (0, B.jsx)(`span`, { children: `\u0110ang ph\xE2n t\xEDch...` })] }), (0, B.jsxs)(`button`, { type: `button`, onClick: s2, className: `inline-flex items-center gap-0.5 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white`, children: [(0, B.jsx)(la, { className: `h-3.5 w-3.5` }), (0, B.jsx)(`span`, { children: `H\u1EE7y` })] })] }), t2 === null && n2 === `BOT_THINKING` && (0, B.jsxs)(`div`, { className: `mt-1.5 flex items-center gap-1.5 rounded-lg bg-slate-100 px-2 py-1 text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-200`, children: [(0, B.jsx)($i, { className: `h-3.5 w-3.5 animate-spin text-blue-700 dark:text-blue-400` }), (0, B.jsx)(`span`, { children: `M\xE1y \u0111ang \u0111i n\u01B0\u1EDBc \u0111\xE1p tr\u1EA3...` })] }), t2 === null && n2 === `GAME_OVER` && (0, B.jsxs)(`div`, { className: `mt-1.5 flex items-center justify-between gap-2 rounded-lg bg-slate-100 px-2 py-1 text-xs text-slate-900 dark:bg-slate-800 dark:text-slate-100`, children: [(0, B.jsx)(`span`, { className: `font-semibold`, children: r2 }), (0, B.jsx)(`button`, { type: `button`, onClick: l2, className: `shrink-0 font-semibold text-blue-700 underline dark:text-blue-400`, children: `V\xE1n m\u1EDBi` })] })] }), u2.length === 0 ? (0, B.jsx)(`p`, { className: `mt-2.5 text-sm text-slate-500 dark:text-slate-400`, children: `Ch\u01B0a c\xF3 n\u01B0\u1EDBc \u0111i n\xE0o. K\xE9o qu\xE2n tr\xEAn b\xE0n c\u1EDD \u0111\u1EC3 b\u1EAFt \u0111\u1EA7u.` }) : (0, B.jsx)(`div`, { className: `mt-1.5 min-h-0 flex-1 space-y-0.5 overflow-y-auto pr-0.5`, children: u2.map((e3) => (0, B.jsxs)(`div`, { className: `flex items-center gap-1`, children: [(0, B.jsxs)(`span`, { className: `font-mono-tabular w-6 shrink-0 text-right text-[13px] text-slate-400 dark:text-slate-500`, children: [e3.moveNumber, `.`] }), e3.white ? f2(e3.white) : (0, B.jsx)(`span`, { className: `flex-1 px-1.5 py-[2px] text-[13px] text-slate-400`, children: `\u2026` }), e3.black ? f2(e3.black) : (0, B.jsx)(`span`, { className: `flex-1` })] }, e3.moveNumber)) }), (0, B.jsxs)(`div`, { className: `mt-1.5 flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-t border-slate-100 pt-1.5 text-[11px] font-medium text-slate-600 dark:border-slate-800 dark:text-slate-300`, children: [(0, B.jsxs)(`span`, { className: `inline-flex items-center gap-1`, children: [(0, B.jsx)(`span`, { className: `h-2.5 w-2.5 rounded-xs border border-emerald-400 bg-emerald-100 dark:bg-emerald-900` }), (0, B.jsx)(`span`, { children: `Ổn` })] }), (0, B.jsxs)(`span`, { className: `inline-flex items-center gap-1`, children: [(0, B.jsx)(`span`, { className: `h-2.5 w-2.5 rounded-xs border border-yellow-500 bg-yellow-200 dark:bg-yellow-700` }), (0, B.jsx)(`span`, { children: `Sai nh\u1EB9` })] }), (0, B.jsxs)(`span`, { className: `inline-flex items-center gap-1`, children: [(0, B.jsx)(`span`, { className: `h-2.5 w-2.5 rounded-xs border border-orange-500 bg-orange-300 dark:bg-orange-700` }), (0, B.jsx)(`span`, { children: `Sai r\xF5` })] }), (0, B.jsxs)(`span`, { className: `inline-flex items-center gap-1`, children: [(0, B.jsx)(`span`, { className: `h-2.5 w-2.5 rounded-xs border border-fuchsia-500 bg-fuchsia-200 dark:bg-fuchsia-700` }), (0, B.jsx)(`span`, { children: `B\u1ECF s\xF3t` })] }), (0, B.jsxs)(`span`, { className: `inline-flex items-center gap-1`, children: [(0, B.jsx)(`span`, { className: `h-2.5 w-2.5 rounded-xs border border-red-700 bg-red-600` }), (0, B.jsx)(`span`, { children: `Sai n\u1EB7ng` })] })] })] });
   }
   var qa = [{ value: `w`, label: `Qu\xE2n Tr\u1EAFng`, desc: `B\u1EA1n \u0111i tr\u01B0\u1EDBc \u1EDF n\u01B0\u1EDBc 1` }, { value: `b`, label: `Qu\xE2n \u0110en`, desc: `M\xE1y \u0111i tr\u01B0\u1EDBc, b\u1EA1n ph\u1EA3n \u1EE9ng` }, { value: `random`, label: `Ng\u1EABu nhi\xEAn`, desc: `Ch\u1ECDn ng\u1EABu nhi\xEAn Tr\u1EAFng ho\u1EB7c \u0110en` }];
-  var Ja = [{ value: `basic`, label: `C\u01A1 b\u1EA3n`, desc: `N\u01B0\u1EDBc \u0111i d\u1EC5 hi\u1EC3u, c\xF3 c\u01A1 h\u1ED9i luy\u1EC7n chi\u1EBFn thu\u1EADt ph\u1ED5 bi\u1EBFn` }, { value: `intermediate`, label: `Trung b\xECnh`, desc: `Ch\u01A1i c\xE2n b\u1EB1ng, c\xF3 c\xE1c \u0111\xF2n chi\u1EBFn thu\u1EADt th\xF4ng d\u1EE5ng` }, { value: `advanced`, label: `N\xE2ng cao`, desc: `T\xEDnh to\xE1n s\xE2u v\xE0 khai th\xE1c tri\u1EC7t \u0111\u1EC3 sai l\u1EA7m` }];
+  var Ja = [{ value: `auto`, label: `Tự động`, desc: `Máy gợi ý mức theo Elo của bạn` }, ...Array.from({ length: 15 }, (_x, i) => ({ value: `e` + (800 + i * 100), label: String(800 + i * 100), desc: cclLvName(800 + i * 100) }))];
   function Ya({ initialColorPref: e2, initialBotLevel: t2, onStart: n2, onClose: r2 }) {
     let [i2, a2] = (0, _.useState)(e2), [o2, s2] = (0, _.useState)(t2);
     return (0, B.jsx)(`div`, { className: `fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4`, role: `dialog`, "aria-modal": `true`, "aria-labelledby": `new-game-title`, children: (0, B.jsxs)(`div`, { className: `w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-700 dark:bg-[#161D27]`, children: [(0, B.jsx)(`h2`, { id: `new-game-title`, className: `text-lg font-semibold text-slate-900 dark:text-slate-100`, children: `B\u1EAFt \u0111\u1EA7u v\xE1n hu\u1EA5n luy\u1EC7n m\u1EDBi` }), (0, B.jsx)(`p`, { className: `mt-1 text-sm text-slate-600 dark:text-slate-400`, children: `Ch\u1ECDn m\xE0u qu\xE2n v\xE0 c\u1EA5p \u0111\u1ED9 \u0111\u1ED1i th\u1EE7 ph\xF9 h\u1EE3p v\u1EDBi m\u1EE5c ti\xEAu luy\u1EC7n t\u1EADp.` }), (0, B.jsxs)(`div`, { className: `mt-5`, children: [(0, B.jsx)(`div`, { className: `text-xs font-semibold text-slate-700 dark:text-slate-300`, children: `M\xE0u qu\xE2n c\u1EE7a b\u1EA1n` }), (0, B.jsx)(`div`, { className: `mt-2 grid grid-cols-3 gap-2`, children: qa.map((e3) => {
@@ -11466,13 +11492,13 @@ Error generating stack: ` + e4.message + `
   }
   var Za = [{ id: `play`, label: `Ch\u01A1i` }, { id: `mistakes`, label: `\xD4n l\u1ED7i` }, { id: `test`, label: `Luyện tập` }, { id: `progress`, label: `Ti\u1EBFn \u0111\u1ED9` }];
   var Qa = [3, 5, 10, 15];
-  var $a = [{ id: `basic`, label: `C\u01A1 b\u1EA3n` }, { id: `intermediate`, label: `Trung b\xECnh` }, { id: `advanced`, label: `N\xE2ng cao` }];
+  var $a = [{ id: `auto`, label: `Tự động` }, ...Array.from({ length: 15 }, (_x, i) => ({ id: `e` + (800 + i * 100), label: (800 + i * 100) + ` · ` + cclLvName(800 + i * 100) }))];
   function eo({ activeTab: e2, playerColor: t2, settings: n2, onSelectTab: r2, onOpenNewGame: i2, onChangeBotLevel: a2, onChangeHorizon: o2, onToggleTheme: s2, onToggleSound: c2 }) {
     let [mo, smo] = (0, _.useState)(false), l2 = typeof window < `u` && (window.location.protocol === `file:` || !!window.__STOCKFISH_ASM_WORKER_CODE__);
-    return (0, B.jsx)(`header`, { className: `sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-[#131922]/95`, children: (0, B.jsxs)(`div`, { className: `mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-3 py-1.5 sm:px-4`, children: [(0, B.jsxs)(`div`, { className: `flex items-center gap-4 sm:gap-5`, children: [(0, B.jsx)(`button`, { type: `button`, onClick: () => r2(`play`), className: `ccl-title shrink-0 whitespace-nowrap text-left text-base font-bold tracking-tight text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-slate-100`, children: `Chess Coach Lab` }), (0, B.jsx)(`nav`, { "aria-label": `\u0110i\u1EC1u h\u01B0\u1EDBng ch\xEDnh`, className: `flex items-center gap-3.5 sm:gap-5`, children: Za.map((t3) => {
+    return (0, B.jsx)(`header`, { className: `sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-[#131922]/95`, children: (0, B.jsxs)(`div`, { className: `mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-3 py-1.5 sm:px-4`, children: [(0, B.jsxs)(`div`, { className: `flex items-center gap-4 sm:gap-5`, children: [(0, B.jsx)(`button`, { type: `button`, onClick: () => r2(`play`), className: `ccl-title shrink-0 whitespace-nowrap text-left text-base font-bold tracking-tight text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-slate-100`, children: `Chess Coach Lab` }), (0, B.jsx)(cclChip, {}), (0, B.jsx)(`nav`, { "aria-label": `\u0110i\u1EC1u h\u01B0\u1EDBng ch\xEDnh`, className: `flex items-center gap-3.5 sm:gap-5`, children: Za.map((t3) => {
       let n3 = e2 === t3.id;
       return (0, B.jsxs)(`button`, { type: `button`, onClick: () => r2(t3.id), className: `relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${n3 ? `text-blue-700 dark:text-blue-400` : `text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100`}`, children: [t3.label, n3 && (0, B.jsx)(`span`, { "aria-hidden": `true`, className: `absolute inset-x-0 -bottom-[7px] h-0.5 bg-blue-700 dark:bg-blue-400` })] }, t3.id);
-    }) })] }), (0, B.jsx)(`button`, { type: `button`, className: `ccl-burger`, "aria-label": `Cài đặt`, "aria-expanded": mo, onClick: () => smo(!mo), children: `☰` }), (0, B.jsxs)(`div`, { className: `flex flex-wrap items-center gap-2 ccl-ctrl` + (mo ? ` open` : ``) + (e2 !== `play` ? ` ccl-np` : ``), children: [e2 === `play` && (0, B.jsxs)(B.Fragment, { children: [(0, B.jsxs)(`button`, { type: `button`, className: `ccl-cyc`, "aria-label": `Đổi độ mạnh của máy`, onClick: () => { let i = $a.findIndex((x) => x.id === n2.botLevel); a2($a[(i + 1) % $a.length].id); }, children: [(0, B.jsx)(`small`, { children: `Độ mạnh` }), (0, B.jsx)(`b`, { children: ($a.find((x) => x.id === n2.botLevel) || $a[0]).label })] }), (0, B.jsxs)(`button`, { type: `button`, className: `ccl-cyc`, "aria-label": `Đổi số nước máy tính trước`, onClick: () => { let i = Qa.indexOf(n2.horizon); o2(Qa[(i + 1) % Qa.length]); }, children: [(0, B.jsx)(`small`, { children: `Tính trước` }), (0, B.jsx)(`b`, { children: n2.horizon + ` nước` })] }), (0, B.jsxs)(`span`, { className: `hidden text-xs text-slate-600 xl:inline dark:text-slate-300`, children: [`C\u1EA7m`, ` `, (0, B.jsx)(`strong`, { className: `font-semibold text-slate-900 dark:text-slate-100`, children: t2 === `w` ? `Tr\u1EAFng` : `\u0110en` })] }), (0, B.jsx)(`div`, { className: `ccl-lv flex items-center gap-0.5 rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800`, children: $a.map((e3) => {
+    }) })] }), (0, B.jsx)(`button`, { type: `button`, className: `ccl-burger`, "aria-label": `Cài đặt`, "aria-expanded": mo, onClick: () => smo(!mo), children: `☰` }), (0, B.jsxs)(`div`, { className: `flex flex-wrap items-center gap-2 ccl-ctrl` + (mo ? ` open` : ``) + (e2 !== `play` ? ` ccl-np` : ``), children: [e2 === `play` && (0, B.jsxs)(B.Fragment, { children: [(0, B.jsxs)(`label`, { className: `ccl-cyc ccl-sel2`, children: [(0, B.jsx)(`small`, { children: `Mức đối thủ` }), (0, B.jsx)(`select`, { "aria-label": `Mức đối thủ`, value: cclNorm(n2.botLevel), onChange: (e) => a2(e.target.value), children: $a.map((x) => (0, B.jsx)(`option`, { value: x.id, children: x.id === `auto` ? `Tự động (` + cclSuggest() + `)` : x.label }, x.id)) })] }), (0, B.jsxs)(`button`, { type: `button`, className: `ccl-cyc`, "aria-label": `Đổi số nước máy tính trước`, onClick: () => { let i = Qa.indexOf(n2.horizon); o2(Qa[(i + 1) % Qa.length]); }, children: [(0, B.jsx)(`small`, { children: `Tính trước` }), (0, B.jsx)(`b`, { children: n2.horizon + ` nước` })] }), (0, B.jsxs)(`span`, { className: `hidden text-xs text-slate-600 xl:inline dark:text-slate-300`, children: [`C\u1EA7m`, ` `, (0, B.jsx)(`strong`, { className: `font-semibold text-slate-900 dark:text-slate-100`, children: t2 === `w` ? `Tr\u1EAFng` : `\u0110en` })] }), (0, B.jsx)(`div`, { className: `ccl-lv flex items-center gap-0.5 rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800`, children: $a.map((e3) => {
       let t3 = n2.botLevel === e3.id;
       return (0, B.jsx)(`button`, { type: `button`, onClick: () => a2(e3.id), className: `whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium transition-colors ${t3 ? `bg-white text-slate-900 shadow-xs dark:bg-slate-700 dark:text-white` : `text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200`}`, children: e3.label }, e3.id);
     }) }), (0, B.jsxs)(`div`, { className: `ccl-hz hidden items-center gap-1 sm:flex`, children: [(0, B.jsx)(`span`, { className: `inline-flex items-center gap-0.5 text-xs text-slate-500 dark:text-slate-400`, title: `1 ply l\xE0 m\u1ED9t l\u1EA7n \u0111i c\u1EE7a m\u1ED9t b\xEAn.`, children: (0, B.jsx)(Xi, { className: `h-3.5 w-3.5` }) }), (0, B.jsx)(`div`, { className: `flex items-center gap-0.5 rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800`, children: Qa.map((e3) => {
@@ -11598,9 +11624,9 @@ Error generating stack: ` + e4.message + `
   }, has(t2, n2) {
     return ko(t2, n2) || e2.has(t2, n2);
   } }));
-  var Ao = `chess-coach-lab-db`;
+  var Ao = cclDbName();
   var jo = 1;
-  var Mo = { botLevel: `basic`, horizon: 5, preferredColor: `w`, theme: `light`, soundEnabled: true, autoSkipOpeningAssessment: false };
+  var Mo = { botLevel: `auto`, horizon: 5, preferredColor: `w`, theme: `light`, soundEnabled: true, autoSkipOpeningAssessment: false };
   var No = null;
   function Po() {
     return No ||= vo(Ao, jo, { upgrade(e2) {
@@ -11659,6 +11685,7 @@ Error generating stack: ` + e4.message + `
     }
   }
   async function Ho(e2) {
+    cclDelMark(e2);
     try {
       await (await Po()).delete(`mistakes`, e2);
     } catch {
@@ -11926,6 +11953,7 @@ Error generating stack: ` + e4.message + `
       }
       return y2 === null ? i2.currentFen : y2 === 0 ? Qo : i2.moves[y2 - 1]?.fenAfter ?? i2.currentFen;
     }, [x2, ce2, P2, C2, T2, le2, y2, i2.moves, i2.currentFen]), de2 = (0, _.useMemo)(() => y2 === null ? i2.moves[i2.moves.length - 1]?.uci ?? null : y2 === 0 ? null : i2.moves[y2 - 1]?.uci ?? null, [y2, i2.moves]), fe2 = (0, _.useMemo)(() => x2 === `none` || !ce2 ? null : x2 === `punishment` ? T2 === 0 ? ce2.punishmentLineUci?.[0] ?? null : null : T2 === 0 ? ce2.alternativeLines[C2]?.movesUci[0] ?? ce2.bestMoveUci : null, [x2, ce2, C2, T2]);
+    (0, _.useEffect)(() => { u2 === `GAME_OVER` && i2 && i2.status === `completed` && cclGameEnd(i2); }, [u2, i2 && i2.id]);
     return te2 ? (0, B.jsxs)(`div`, { className: `min-h-screen bg-[#F6F7F9] text-slate-900 dark:bg-[#0E131B] dark:text-slate-100`, children: [(0, B.jsx)(eo, { activeTab: e2, playerColor: i2.playerColor, settings: n2, onSelectTab: t2, onOpenNewGame: () => D2(true), onChangeBotLevel: (e3) => {
       let t3 = { ...n2, botLevel: e3 };
       r2(t3), Wo(t3), a2((t4) => {
@@ -11963,7 +11991,7 @@ Error generating stack: ` + e4.message + `
       h2(r3?.analysis ?? null);
       let i3 = new z(e3.currentFen);
       i3.isGameOver() || e3.status === `completed` ? d2(`GAME_OVER`) : i3.turn() === e3.playerColor ? d2(`PLAYER_THINKING`) : e3.moves.at(-1)?.analysis && e3.moves.at(-1).analysis.severity !== `good` ? d2(`REVIEW`) : A2(e3, e3.botLevel, n3);
-    }, onGoToPlay: () => t2(`play`) }), e2 === `test` && (0, B.jsx)(cclPractice, { mistakes: c2 }), e2 === `progress` && (0, B.jsx)(Xa, { mode: e2, games: o2, mistakes: c2, onGoToPlay: () => t2(`play`) }), E2 && (0, B.jsx)(Ya, { initialColorPref: n2.preferredColor, initialBotLevel: n2.botLevel, onStart: re2, onClose: () => D2(false) })] }) : (0, B.jsx)(`div`, { className: `flex min-h-screen items-center justify-center bg-[#F6F7F9] text-sm text-slate-600 dark:bg-[#0E131B] dark:text-slate-300`, children: `\u0110ang kh\u1EDFi t\u1EA1o Chess Coach Lab...` });
+    }, onGoToPlay: () => t2(`play`) }), e2 === `test` && (0, B.jsx)(cclPractice, { mistakes: c2 }), e2 === `progress` && (0, B.jsx)(cclRatingCard, {}), e2 === `progress` && (0, B.jsx)(Xa, { mode: e2, games: o2, mistakes: c2, onGoToPlay: () => t2(`play`) }), E2 && (0, B.jsx)(Ya, { initialColorPref: n2.preferredColor, initialBotLevel: cclNorm(n2.botLevel), onStart: re2, onClose: () => D2(false) })] }) : (0, B.jsx)(`div`, { className: `flex min-h-screen items-center justify-center bg-[#F6F7F9] text-sm text-slate-600 dark:bg-[#0E131B] dark:text-slate-300`, children: `\u0110ang kh\u1EDFi t\u1EA1o Chess Coach Lab...` });
   }
   /* ===== Bổ sung: thẻ kết luận, luyện tập ===== */
   function cclTh(e2) { return !!e2.missedOpponentThreat && !/ưa có (mối )?đe dọa/.test(ka(e2)); }
@@ -11990,8 +12018,9 @@ Error generating stack: ` + e4.message + `
   var cclPuzzles = [{"t":"hanging","f":"rnbqk1nr/pp2pp1p/3p2p1/2p5/1B6/5N2/PPP1PKPP/RN1Q1B1R b kq - 0 9","l":"e1f2","u":["c5b4","a2a3","b4a3","a1a3","g8f6"],"s":["cxb4","a3","bxa3","Rxa3","Nf6"]},{"t":"hanging","f":"rnb1kb1r/pppp3p/4q2n/4Qp2/P5p1/3B3P/1PPP1PP1/RNB1K1NR b KQkq - 0 9","l":"a3a4","u":["e6e5","g1e2","b8c6","h3g4","h6g4"],"s":["Qxe5+","Ne2","Nc6","hxg4","Nxg4"]},{"t":"hanging","f":"r3k1nq/pp1b1p2/2n1p1p1/3pP1B1/1bNp4/6QB/PPP2P1P/R4KR1 b q - 8 15","l":"f3g3","u":["d5c4","h3g2","b4e7","h2h4","g8h6"],"s":["dxc4","Bg2","Be7","h4","Nh6"]},{"t":"hanging","f":"r3R3/p4p2/2pk2p1/p2p2n1/3P4/8/PP4K1/1R6 w - - 1 36","l":"h7g5","u":["e8a8","f7f5","b1e1","g5e6","a8a7"],"s":["Rxa8","f5","Re1","Ne6","Rxa7"]},{"t":"mate2","f":"1q3bk1/6p1/2p2p1r/4n3/1pp1N1bP/4P3/3B2PK/1N1B1R2 b - - 1 30","l":"g1h2","u":["e5f3","h2h1","h6h4"],"s":["Nf3+","Kh1","Rxh4#"]},{"t":"hanging","f":"1rQ2b1r/p3kp2/2p1p1p1/3pn3/1PP3p1/7P/1K1NnPP1/3R3R w - - 0 24","l":"c7c6","u":["c8b8","e5d7","b8a7","f8g7","b2c2"],"s":["Qxb8","Nd7","Qxa7","Bg7+","Kc2"]},{"t":"hanging","f":"r1q1k2r/1p1bpp2/2n4b/P2pP2p/1PpP2pP/2P1BPN1/4B1P1/RQR3K1 b q - 2 23","l":"f1c1","u":["h6e3","g1f1","c6a7","e2d1","e8d8"],"s":["Bxe3+","Kf1","Na7","Bd1","Kd8"]},{"t":"hanging","f":"r1b1k1nr/p1pn1ppp/1p6/6P1/5P2/2P1PB2/P1PP3P/R1B1K2R w - - 0 16","l":"b7b6","u":["f3a8","g8e7","a8g2","e7f5","h2h4"],"s":["Bxa8","Ne7","Bg2","Nf5","h4"]},{"t":"mate2","f":"r1bqr1k1/p4pb1/1p4p1/2pnn2p/P2P1P2/6P1/1PPB3P/RNQ1KB1R b KQ - 0 16","l":"d3d4","u":["e5d3","e1d1","d3f2"],"s":["Nd3+","Kd1","Nf2#"]},{"t":"mate2","f":"r3k3/pp2b1rp/3p4/2B2np1/2P1R1P1/PP3P1q/7Q/4N2K b q - 7 36","l":"b2h2","u":["f5g3","h1g1","h3f1"],"s":["Ng3+","Kg1","Qf1#"]},{"t":"hanging","f":"r3k2r/pbpp1qb1/5nQ1/2P5/7P/P1p5/4BPPR/RNB2KN1 b kq - 2 17","l":"e1f1","u":["f7g6","b1c3","h8h4","h2h4","g6g2"],"s":["Qxg6","Nxc3","Rxh4","Rxh4","Qxg2+"]},{"t":"fork","f":"r1bqkr2/1pp2ppp/4pn2/p2p4/PnPP4/4PQP1/1P1B1PBP/RN2K2R b KQq - 2 12","l":"f4f3","u":["b4c2","e1f1","c2a1","f3d1","d5c4"],"s":["Nc2+","Kf1","Nxa1","Qd1","dxc4"]},{"t":"hanging","f":"4rrk1/pp3ppp/2n2q2/b7/3pP1b1/PQ3N1P/1P1N1PP1/2KR1B1R w - - 1 20","l":"a8e8","u":["h3g4","f6f4","c1b1","b7b5","h1h5"],"s":["hxg4","Qf4","Kb1","b5","Rh5"]},{"t":"mate1","f":"r1k3nr/1b4pp/p2PPP2/1pq5/B6Q/b2p1R2/P2P3P/R6K b - - 0 24","l":"f5f6","u":["b7f3"],"s":["Bxf3#"]},{"t":"fork","f":"rn1qk2r/1bp2pb1/p3p1pp/1p1p1n2/P4PP1/3PPN1P/1PP1Q1B1/RNB1K2R b KQkq - 0 11","l":"g3g4","u":["f5g3","e2f2","g3h1","g2h1","b8d7"],"s":["Ng3","Qf2","Nxh1","Bxh1","Nd7"]},{"t":"discovered","f":"8/1p3k2/pBp5/8/2b1Pb2/2P2P1R/4r3/5K1R b - - 17 43","l":"e1f1","u":["e2b2","f1g1","b2b6","h3h7","f7e6"],"s":["Rb2+","Kg1","Rxb6","Rh7+","Ke6"]},{"t":"hanging","f":"r1bq1b1r/p5pp/4kn2/1p1p3Q/1p6/3PBP2/1PP3PP/RNN1KB1R b KQ - 3 13","l":"e2c1","u":["f6h5","d3d4","f8d6","e1d1","e6f7"],"s":["Nxh5","d4","Bd6","Kd1","Kf7"]},{"t":"mate2","f":"r1b1kbnr/1ppnp2p/p2p4/2P2Bp1/4PN2/P5P1/1P3P1P/R1BQ1K1R w kq - 0 15","l":"g6g5","u":["d1h5","e8d8","f4e6"],"s":["Qh5+","Kd8","Ne6#"]},{"t":"mate1","f":"4R3/pp3pk1/2np4/3p2p1/7R/PPq2PQb/2P5/1K6 w - - 1 30","l":"f8g7","u":["g3g5"],"s":["Qxg5#"]},{"t":"hanging","f":"1rb1r1k1/p1q2ppp/Pn2p3/8/7b/2P2P2/4BBPP/RN1QR2K w - - 0 23","l":"e7c7","u":["f2h4","e6e5","b1a3","c8e6","e2f1"],"s":["Bxh4","e5","Na3","Be6","Bf1"]},{"t":"hanging","f":"rnb2b2/pp2p1kp/P2p2p1/5p2/1P1q2n1/R4NP1/2P1PP1P/1NB1KB1R w K - 2 12","l":"f7g7","u":["f3d4","b8a6","c2c3","e7e5","d4c2"],"s":["Nxd4","Nxa6","c3","e5","Nc2"]},{"t":"hanging","f":"r2qkb1r/pQ1npp1p/2p2n2/5b2/2p1P1p1/2NP2P1/PP3P1P/R1B1KBNR w KQkq - 1 9","l":"b8d7","u":["e4f5","c4d3","f1d3","f8g7","c1f4"],"s":["exf5","cxd3","Bxd3","Bg7","Bf4"]},{"t":"hanging","f":"r1bq1rk1/p3pp1p/2p3p1/3p4/4P3/P1N2P2/2nPN1PP/Q1BK1B1R b - - 2 15","l":"e1d1","u":["c2a1","c1b2","a1b3","b2c1","e7e6"],"s":["Nxa1","Bb2","Nb3","Bc1","e6"]},{"t":"mate2","f":"r1b1k2r/ppp3pp/8/2bpp1q1/1n1P1pP1/PPN2P2/2P1P2K/R1BQ1BNR b kq - 0 11","l":"h3g4","u":["g5h4","g1h3","h4g3"],"s":["Qh4+","Nh3","Qg3#"]},{"t":"skewer","f":"3k1q1r/R7/1p1p1nQ1/1np1p3/p1P1P3/P2P4/7p/2K4R w - - 0 45","l":"d4b5","u":["a7a8","d8e7","a8f8","h8f8","h1h2"],"s":["Ra8+","Ke7","Rxf8","Rxf8","Rxh2"]},{"t":"mate1","f":"2r1r1k1/p5p1/5p1p/Bb6/4R2P/4P1P1/3N1P1R/4KN2 b - - 1 31","l":"c4e4","u":["c8c1"],"s":["Rc1#"]},{"t":"mate1","f":"5r1k/p4p1p/4p3/2Q4p/2pP1P2/r5P1/3K3P/3B3R w - - 0 29","l":"e7e6","u":["c5f8"],"s":["Qxf8#"]},{"t":"mate1","f":"rn1q2k1/3p2pp/p3p2P/1pP1Qp2/5P2/P1N3P1/1Pn3K1/R5NR w - - 1 20","l":"f8g8","u":["e5g7"],"s":["Qxg7#"]},{"t":"mate1","f":"3rk2r/ppp1n1Bp/nq2B1p1/8/3PN3/P4N2/1PP1QPPP/R2K3R w - - 1 19","l":"f8e8","u":["e4f6"],"s":["Nf6#"]},{"t":"mate1","f":"2q1kbr1/1Q1bppp1/5n2/pB5p/8/P1P5/1PQP1PPP/RNB1K2R w KQ - 3 14","l":"d8c8","u":["b7c8"],"s":["Qxc8#"]},{"t":"mate2","f":"3r4/Qpk2rb1/2p2pN1/2B5/N1P1P3/P2q3p/1P3P1P/R5K1 b - - 1 35","l":"e3c5","u":["d3d1","a1d1","d8d1"],"s":["Qd1+","Rxd1","Rxd1#"]},{"t":"fork","f":"2kr4/p1pq3p/6rb/3Rp3/4P1p1/1PBn3P/P3QP1P/3R2K1 b - - 1 25","l":"c5d5","u":["d3f4","g1f1","f4e2","f1e2","d7d5"],"s":["Nf4","Kf1","Nxe2","Kxe2","Qxd5"]},{"t":"mate2","f":"r1b2rk1/pp2q1b1/2p2n1p/3p2p1/4n3/1BPp1NB1/PP1N1PPP/R1Q2KR1 b - - 7 17","l":"h1g1","u":["e4g3","f2g3","e7e2"],"s":["Nxg3+","fxg3","Qe2#"]},{"t":"mate1","f":"r4rk1/p1b3pp/1pp2p1B/4P3/P1Pq2Q1/1PNn1N2/R2K1PPP/5B1R w - - 0 18","l":"d7d4","u":["g4g7"],"s":["Qxg7#"]},{"t":"pin","f":"r1b2k1r/p1Bpq1p1/1pn1pp1n/1N5B/3PP2p/8/PbP2PPP/R2Q1RK1 w - - 8 16","l":"d8e7","u":["c7d6","b2a1","d1a1","c8a6","d6e7"],"s":["Bd6","Bxa1","Qxa1","Ba6","Bxe7+"]},{"t":"mate1","f":"r3kbn1/ppp4r/1P2b3/2np3p/P4p1q/2NQp2N/1BP1K1PP/R4B1R b q - 1 15","l":"d1d3","u":["e6g4"],"s":["Bg4#"]},{"t":"mate1","f":"r2b1r1k/1p2Np1p/p3pn2/R1Pp2p1/1P6/4P3/1B1NbPPP/3QR1K1 w - - 5 20","l":"g8h8","u":["b2f6"],"s":["Bxf6#"]},{"t":"mate1","f":"rn1qkbnr/p2bp2p/6P1/1ppB4/6P1/2NP3P/PPP2P2/R1BQK1NR w KQ - 0 10","l":"b7b5","u":["d5f7"],"s":["Bf7#"]},{"t":"mate1","f":"2rq2nr/1p5p/2p1k3/p2NPpp1/4P3/6BQ/PPP1BPPP/R3K1R1 w Q - 0 16","l":"f6f5","u":["h3f5"],"s":["Qxf5#"]},{"t":"mate2","f":"8/p6p/2nPbkp1/8/8/1QP2q1P/PP3P2/K3R1q1 b - - 1 40","l":"e3e1","u":["g1e1","b3d1","e1d1"],"s":["Qxe1+","Qd1","Qexd1#"]},{"t":"mate1","f":"rnbqkb1r/5pp1/p6p/1pp1p2n/2BpP2P/NP1P1Q2/PBP2PP1/R3K1NR w KQkq - 4 13","l":"e7d8","u":["f3f7"],"s":["Qxf7#"]},{"t":"mate1","f":"2krn2r/p1pq1ppp/bp6/n1P5/8/P2pPQ2/1P3PPb/RNB1K1NR w - - 2 16","l":"f6e8","u":["f3a8"],"s":["Qa8#"]},{"t":"mate2","f":"r1b2b1r/pp1pkpp1/n2N1n1p/q1P1p3/3Q4/2P2NP1/P3PP1P/R1B1KB1R w KQ - 0 11","l":"e6e5","u":["d4e5","e7d8","d6f7"],"s":["Qxe5+","Kd8","Nxf7#"]},{"t":"mate2","f":"rnb1kbn1/2p3pr/1p2p3/p3N2p/3PP2q/5Q2/PPP2PPP/RNB1K2R w KQq - 0 10","l":"a6a5","u":["f3f7","e8d8","f7f8"],"s":["Qf7+","Kd8","Qxf8#"]},{"t":"discovered","f":"r5n1/4p1k1/2n2pNr/p2q3p/3Pp3/P5QP/1P3PP1/2R1KB2 w - - 7 23","l":"f8g7","u":["g6f4","d5g5","f4e6","g7h8","e6g5"],"s":["Nf4+","Qg5","Ne6+","Kh8","Nxg5"]},{"t":"discovered","f":"1r6/p1p2k2/1qp1pn1p/8/1b2P3/BKP2R2/P2P3P/2R1Q3 b - - 0 29","l":"c2c3","u":["b4a3","b3c2","a3c1","e1c1","b6a6"],"s":["Bxa3+","Kc2","Bxc1","Qxc1","Qa6"]},{"t":"fork","f":"2k1rr2/1p4pp/3P4/pB2Pn2/P7/1PPR3K/5b1P/4R3 w - - 5 42","l":"d7c8","u":["d6d7","c8c7","d7e8n","f8e8","b5e8"],"s":["d7+","Kc7","dxe8=N+","Rxe8","Bxe8"]},{"t":"fork","f":"rn3kn1/pbpp2p1/4pq1r/5p1p/pP1P1PPP/7R/1BPQ1P2/RN2KB2 w Q - 3 14","l":"h8h6","u":["g4g5","f6e7","g5h6","g8h6","b1c3"],"s":["g5","Qe7","gxh6","Nxh6","Nc3"]},{"t":"fork","f":"4r2k/5pbp/1p5p/3P4/2b4P/p4QP1/PPr5/2RK2R1 b - - 4 33","l":"e1d1","u":["c4e2","d1c2","e2f3","g1e1","e8d8"],"s":["Be2+","Kxc2","Bxf3","Rge1","Rd8"]},{"t":"mate2","f":"r7/4pk2/7Q/p1NbB2P/1P1p4/1PP2q2/5P2/R3K2R w KQ - 2 39","l":"f8f7","u":["h6g6","f7f8","c5d7"],"s":["Qg6+","Kf8","Nd7#"]},{"t":"mate2","f":"rn3b1r/1p2k1pp/p7/1p2nP2/1P4Pp/q2R3B/2K5/4Q1NR w - - 3 27","l":"f7e5","u":["e1e5","e7f7","e5e6"],"s":["Qxe5+","Kf7","Qe6#"]},{"t":"pin","f":"2kr1b2/ppp5/2n4n/3pP1pr/P2P4/2Q5/1P2NPP1/R3K1N1 b Q - 2 17","l":"b3c3","u":["f8b4","e2g3","h5h4","e1f1","b4c3"],"s":["Bb4","Ng3","Rh4","Kf1","Bxc3"]},{"t":"mate2","f":"rnb1k1nr/2pp2pp/p1q5/1p3p2/P5Pb/1K3P2/1PPBP3/RN1Q1BNR b kq - 8 13","l":"c3b3","u":["c6c4","b3a3","c4a4"],"s":["Qc4+","Ka3","Qxa4#"]},{"t":"mate2","f":"5r1k/7p/1n3np1/5b2/pQ2p3/P7/B2N1Pq1/2RKR3 w - - 0 29","l":"a8f8","u":["b4f8","f6g8","f8g8"],"s":["Qxf8+","Ng8","Qxg8#"]},{"t":"fork","f":"2bk1br1/1p3p2/2pN4/4rp1p/P1p2N2/5K2/3P2PP/R3R3 w - - 3 32","l":"d7d8","u":["d6f7","d8c7","f7e5","f8h6","a4a5"],"s":["Nxf7+","Kc7","Nxe5","Bh6","a5"]},{"t":"fork","f":"1r4k1/2p3bp/4pQ2/1pP3p1/1P6/6PP/8/4nK2 w - - 0 39","l":"g6g5","u":["f6e6","g8f8","e6e1","h7h6","e1e6"],"s":["Qxe6+","Kf8","Qxe1","h6","Qe6"]},{"t":"fork","f":"7k/3P1qp1/1r6/5p1p/B7/3PP2P/7P/R6K w - - 0 43","l":"b3b6","u":["d7d8q","h8h7","d8b6","f7d5","h1g1"],"s":["d8=Q+","Kh7","Qxb6","Qd5+","Kg1"]},{"t":"pin","f":"3q3r/p4kp1/1p1pb3/1Q1n2b1/P2p4/1P3B2/5P1P/R1B1K2R w KQ - 2 25","l":"e7g5","u":["f3d5","g5c1","d5e6","f7e6","a1c1"],"s":["Bxd5","Bxc1","Bxe6+","Kxe6","Rxc1"]},{"t":"skewer","f":"8/1KR5/1p2PkpR/3p4/b2P4/8/P4q2/8 w - - 1 46","l":"e3f2","u":["c7f7","f6g5","h6g6","g5g6","f7f2"],"s":["Rf7+","Kg5","Rxg6+","Kxg6","Rxf2"]},{"t":"skewer","f":"r2q1b1r/1p1k2p1/p5Qp/4Pp2/2Pp1P2/P6P/4B1KP/3R4 w - - 2 23","l":"e6d7","u":["d1d4","d7c7","d4d8","a8d8","e2f3"],"s":["Rxd4+","Kc7","Rxd8","Rxd8","Bf3"]},{"t":"skewer","f":"3k3r/p5B1/3b1p2/2p1n3/P1PpP3/1p1P1b2/1P6/R3Q1KB b - - 0 37","l":"h6g7","u":["h8h1","g1f2","e5d3","f2f3","d3e1"],"s":["Rxh1+","Kf2","Nxd3+","Kxf3","Nxe1+"]},{"t":"fork","f":"6k1/3n2pp/4p3/2p5/3B3q/PP4R1/3P4/5RK1 w - - 1 36","l":"g4h4","u":["g3g7","g8h8","g7d7","h4d4","d7d4"],"s":["Rxg7+","Kh8","Rxd7+","Qxd4+","Rxd4"]},{"t":"fork","f":"2b4r/4kP2/np5p/1p6/2p1nN1P/K4PP1/2B5/4R3 w - - 1 36","l":"f2e4","u":["f4g6","e7f7","g6h8","f7f6","e1e4"],"s":["Ng6+","Kxf7","Nxh8+","Kf6","Rxe4"]}];
   var cclThemes = { all: `Trộn (giấu tên đòn)`, mate1: `Chiếu hết 1 nước`, mate2: `Chiếu hết 2 nước`, hanging: `Ăn quân không được bảo vệ`, fork: `Bắt đôi`, pin: `Ghim`, skewer: `Xiên`, discovered: `Tấn công mở`, mine: `Từ lỗi của bạn` };
   var cclTips = { mate1: `Xét mọi nước chiếu trước.`, mate2: `Tìm nước ép buộc: chiếu hoặc đe dọa chiếu hết.`, hanging: `Rà từng quân đối phương: quân nào không ai bảo vệ?`, fork: `Tìm một ô đánh được hai mục tiêu cùng lúc.`, pin: `Quân đứng trước một quân lớn hơn thì khó di chuyển.`, skewer: `Đánh quân lớn đứng trước, ăn quân đứng sau.`, discovered: `Di chuyển quân che đường để mở đòn cho quân phía sau.`, mine: `Trước khi đi: đối thủ đang đe dọa gì?` };
-  var cclLoad = () => { try { return JSON.parse(localStorage.getItem(`ccl-puzzle-v1`)) || {}; } catch { return {}; } };
-  var cclSave = (v) => { try { localStorage.setItem(`ccl-puzzle-v1`, JSON.stringify(v)); } catch {} };
+  var cclPk = () => `ccl-puzzle-v1-` + cclCur();
+  var cclLoad = () => { try { return JSON.parse(localStorage.getItem(cclPk())) || {}; } catch { return {}; } };
+  var cclSave = (v) => { try { localStorage.setItem(cclPk(), JSON.stringify(v)); } catch {} };
   var cclUci = (u) => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
   function cclPractice({ mistakes }) {
     let [theme, setTheme] = (0, _.useState)(`all`), [n, setN] = (0, _.useState)(0), prog = (0, _.useRef)(cclLoad());
@@ -12000,7 +12029,7 @@ Error generating stack: ` + e4.message + `
       let all = cclPuzzles.map((p, i) => ({ ...p, id: p.f }));
       let pool = theme === `mine` ? mine : theme === `all` ? [...all, ...mine] : all.filter((p) => p.t === theme);
       let now = Date.now(), rank = (p) => { let r = prog.current[p.id]; return !r ? 1 : r.due <= now ? 0 : 2; };
-      return pool.map((p) => ({ p, k: rank(p), r: Math.random() })).sort((a, b) => a.k - b.k || a.r - b.r).map((x) => x.p);
+      let pr = cclProf().pRating; return pool.map((p) => ({ p, k: rank(p), r: Math.abs((cclPBase[p.t] || 1200) - pr) + Math.random() * 250 })).sort((a, b) => a.k - b.k || a.r - b.r).map((x) => x.p);
     }, [theme, mistakes.length]);
     let pz = queue.length ? queue[n % queue.length] : null;
     let solved = Object.values(prog.current).filter((r) => r.box > 0).length;
@@ -12016,11 +12045,11 @@ Error generating stack: ` + e4.message + `
     let failed = (0, _.useRef)(false), timers = (0, _.useRef)([]), busy = (0, _.useRef)(false);
     (0, _.useEffect)(() => () => timers.current.forEach(clearTimeout), []);
     let side = pz.f.split(` `)[1];
-    let record = (ok) => { let r = prog.current[pz.id] || { box: 0 }, box = ok ? r.box + 1 : 0, days = ok ? [1, 3, 7, 30][Math.min(box - 1, 3)] : 1; prog.current[pz.id] = { box, due: Date.now() + days * 864e5 }; cclSave(prog.current); };
-    let fail = () => { failed.current || record(false); failed.current = true; };
+    let record = (ok) => { let r = prog.current[pz.id] || { box: 0 }, box = ok ? r.box + 1 : 0, days = ok ? [1, 3, 7, 30][Math.min(box - 1, 3)] : 1; prog.current[pz.id] = { box, due: Date.now() + days * 864e5, t: Date.now() }; cclSave(prog.current); };
+    let fail = () => { failed.current || (record(false), cclPuzzleElo(pz, 0)); failed.current = true; };
     let later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
     let finish = (f, from) => {
-      setDone(true); failed.current || record(true); setMsg(failed.current ? `✔ Đã giải xong. Bài này sẽ quay lại để ôn.` : `✔ Chính xác!`);
+      setDone(true); failed.current || (record(true), cclPuzzleElo(pz, 1)); setMsg(failed.current ? `✔ Đã giải xong. Bài này sẽ quay lại để ôn.` : `✔ Chính xác!`);
       let g = new z(f), d = 700;
       for (let u of pz.u.slice(from)) { if (!xi(g, cclUci(u))) break; let after = g.fen(); later(() => { setFen(after); setLast(u); }, d); d += 700; }
     };
@@ -12053,8 +12082,146 @@ Error generating stack: ` + e4.message + `
         done ? cclH(`div`, { className: `ccl-why` }, cclTips[pz.t]) : null,
         cclH(`div`, { className: `ccl-row` }, done ? null : cclBtn([`Gợi ý`, `Chỉ quân cần đi`, `Xem đáp án`, `Đã hết gợi ý`][hint], () => { fail(); setHint(hint + 1); }, ``, hint >= 3), cclBtn(done ? `Bài tiếp ▶` : `Bỏ qua`, onNext, done ? `pri` : ``))));
   }
+  /* ===== Hồ sơ người chơi, Elo, đồng bộ GitHub ===== */
+  var cclLS = { get(k, d) { try { let v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+  function cclCur() { try { return localStorage.getItem(`ccl-cur`) || ``; } catch { return ``; } }
+  function cclDbName() { let c = cclCur(); return c && c !== `tung` ? `chess-coach-lab-db-` + c : `chess-coach-lab-db`; }
+  function cclSlug(n) { return n.normalize(`NFD`).replace(/[\u0300-\u036f]/g, ``).replace(/[đĐ]/g, `d`).toLowerCase().replace(/[^a-z0-9]+/g, `-`).replace(/^-|-$/g, ``) || `user`; }
+  function cclLvName(e) { return e <= 900 ? `Mới tập` : e <= 1100 ? `Dễ` : e <= 1300 ? `Khá dễ` : e <= 1500 ? `Trung bình` : e <= 1700 ? `Khá` : e <= 1900 ? `Mạnh` : e <= 2100 ? `Rất mạnh` : `Cao thủ`; }
+  function cclProfiles() { let p = cclLS.get(`ccl-profiles`, null); if (!p) { p = [{ id: `tom`, name: `Tôm`, color: `#f97316` }, { id: `kun`, name: `Kun`, color: `#0ea5e9` }, { id: `tung`, name: `Tùng`, color: `#16a34a` }]; cclLS.set(`ccl-profiles`, p); } return p; }
+  function cclProf(id) { id = id || cclCur(); let p = cclLS.get(`ccl-prof-` + id, null); if (!p) p = { rating: 1200, pRating: 1200, games: 0, pGames: 0, hist: [], processed: [], deleted: [], meta: {}, started: Date.now(), updatedAt: 0 }; p.meta ||= {}; return p; }
+  function cclSaveProf(p, id, keep) { if (!keep) p.updatedAt = Date.now(); cclLS.set(`ccl-prof-` + (id || cclCur()), p); }
+  function cclPing() { try { window.dispatchEvent(new Event(`ccl-prof`)); } catch {} }
+  function cclSuggest() { return Math.max(800, Math.min(2200, Math.round((cclProf().rating + 25) / 100) * 100)); }
+  function cclNorm(id) { return id === `basic` ? `e1000` : id === `intermediate` ? `e1500` : id === `advanced` ? `e2000` : id || `auto`; }
+  function cclLvElo(id) { let m = /^e(\d+)$/.exec(cclNorm(id)); return m ? +m[1] : cclSuggest(); }
+  function cclDelMark(id) { let p = cclProf(); p.deleted.includes(id) || p.deleted.push(id); cclSaveProf(p); }
+  async function cclEloMove(self, fen, g, moves, elo) {
+    let skill = Math.max(0, Math.min(20, Math.round((elo - 800) / 70))), depth = Math.max(4, Math.min(14, Math.round(4 + (elo - 800) / 140))), ms = Math.round(250 + (elo - 800) * 0.5);
+    let r = await self.evaluatePosition(fen, { depth, movetimeMs: ms, multiPv: 4, skillLevel: skill });
+    let ls = r.lines.map((l) => ({ u: l.pvUci[0], s: l.scoreWhiteCp })).filter((l) => l.u);
+    if (!ls.length) return r.bestMoveUci || moves[0].from + moves[0].to;
+    let sg = g.turn() === `w` ? 1 : -1, best = ls[0].s * sg, tol = Math.max(0, (1900 - elo) * 0.3), pr = Math.max(0, Math.min(0.8, (1900 - elo) / 900));
+    let c = ls.filter((l) => best - l.s * sg <= tol);
+    if (c.length > 1 && Math.random() < pr) return c[1 + Math.floor(Math.random() * (c.length - 1))].u;
+    return ls[0].u;
+  }
+  function cclGameEnd(game) {
+    try {
+      let p = cclProf();
+      if (p.processed.includes(game.id) || game.updatedAt < p.started) return;
+      let g = new z(game.currentFen); if (!g.isGameOver()) return;
+      let s = g.isCheckmate() ? (g.turn() !== game.playerColor ? 1 : 0) : 0.5, bot = cclLvElo(game.botLevel), E = 1 / (1 + Math.pow(10, (bot - p.rating) / 400)), K = p.games < 20 ? 40 : p.games < 60 ? 28 : 20;
+      p.rating = Math.round(p.rating + K * (s - E)); p.games++; p.hist.push({ t: Date.now(), r: p.rating, k: `g`, s, b: bot }); p.hist = p.hist.slice(-300);
+      p.processed.push(game.id); p.meta[game.id] = { b: bot, s, r: p.rating }; cclSaveProf(p); cclPing();
+      if (cclCfg().token) cclSync().then(cclPing, () => {});
+    } catch {}
+  }
+  var cclPBase = { mate1: 900, hanging: 1000, fork: 1200, mate2: 1300, skewer: 1400, pin: 1400, discovered: 1400, mine: 1300 };
+  function cclPuzzleElo(pz, score) {
+    let p = cclProf(), pr = cclPBase[pz.t] || 1200, E = 1 / (1 + Math.pow(10, (pr - p.pRating) / 400)), K = p.pGames < 30 ? 32 : 20;
+    p.pRating = Math.round(p.pRating + K * (score - E)); p.pGames++; p.hist.push({ t: Date.now(), r: p.pRating, k: `p` }); p.hist = p.hist.slice(-300); cclSaveProf(p); cclPing();
+  }
+  /* --- GitHub --- */
+  function cclCfg() { return cclLS.get(`ccl-cfg`, { repo: `luhatu/chess-coach-lab`, token: `` }); }
+  var cclB64 = (s) => { let b = new TextEncoder().encode(s), o = ``; for (let i = 0; i < b.length; i += 32768) o += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); return btoa(o); };
+  var cclUnb64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, ``)), (c) => c.charCodeAt(0)));
+  async function cclGh(method, path, body) {
+    let c = cclCfg(), r = await fetch(`https://api.github.com/repos/` + c.repo + `/contents/` + path, { method, cache: `no-store`, headers: { Authorization: `Bearer ` + c.token, Accept: `application/vnd.github+json`, "X-GitHub-Api-Version": `2022-11-28` }, body: body ? JSON.stringify(body) : void 0 });
+    if (r.status === 404) return null;
+    if (!r.ok) throw Error(`GitHub ` + r.status + (r.status === 401 ? `: token sai hoặc hết hạn` : r.status === 403 ? `: token thiếu quyền` : r.status === 409 ? `: xung đột, thử lại` : ``));
+    return r.json();
+  }
+  async function cclRead(path) { let j = await cclGh(`GET`, path); if (!j || Array.isArray(j) || !j.content) return null; return { sha: j.sha, data: JSON.parse(cclUnb64(j.content)) }; }
+  function cclWrite(path, data, sha) { return cclGh(`PUT`, path, { message: `chess-coach-lab: ` + path, content: cclB64(JSON.stringify(data)), ...(sha ? { sha } : {}) }); }
+  var cclBusy = false;
+  async function cclSync() {
+    if (cclBusy) return { busy: true, pulled: 0, pushed: 0 };
+    cclBusy = true;
+    try {
+      let c = cclCfg(); if (!c.token) throw Error(`Chưa nhập token`);
+      let id = cclCur(), base = `data/` + id + `/`, st = { pulled: 0, pushed: 0 }, p = cclProf(), pk = `ccl-puzzle-v1-` + id;
+      let rp = await cclRead(base + `profile.json`), rd = rp?.data;
+      if (rd) {
+        if ((rd.updatedAt || 0) > (p.updatedAt || 0)) { p.rating = rd.rating; p.pRating = rd.pRating; p.games = rd.games; p.pGames = rd.pGames; p.hist = rd.hist || []; }
+        p.processed = [...new Set([...p.processed, ...(rd.processed || [])])]; p.deleted = [...new Set([...p.deleted, ...(rd.deleted || [])])]; p.meta = { ...(rd.meta || {}), ...p.meta };
+        let lp = cclLS.get(pk, {}), rpz = rd.puzzles || {}; for (let k in rpz) if (!lp[k] || (rpz[k].t || 0) > (lp[k].t || 0)) lp[k] = rpz[k]; cclLS.set(pk, lp);
+      }
+      cclSaveProf(p, id, true);
+      let dir = await cclGh(`GET`, base + `games`), remote = (Array.isArray(dir) ? dir : []).filter((f) => f.name.endsWith(`.json`)).map((f) => f.name.slice(0, -5)), local = await Ro(), lids = new Set(local.map((g) => g.id));
+      for (let n of remote.filter((n) => !lids.has(n)).slice(-40)) { let j = await cclRead(base + `games/` + n + `.json`); if (j?.data?.game) { await Lo(j.data.game); st.pulled++; if (j.data.meta) p.meta[n] = j.data.meta; } }
+      let rset = new Set(remote), pushed = 0;
+      for (let g of local) if (g.status === `completed` && !rset.has(g.id) && pushed < 40) { await cclWrite(base + `games/` + g.id + `.json`, { game: g, meta: p.meta[g.id] || null }); pushed++; st.pushed++; }
+      let rm = await cclRead(base + `mistakes.json`), del = new Set(p.deleted), lm = await Vo(), have = new Set(lm.map((m) => m.id)), all = new Map();
+      for (let m of rm?.data?.mistakes || []) if (!del.has(m.id)) all.set(m.id, m);
+      for (let m of lm) if (!del.has(m.id)) all.set(m.id, m);
+      for (let [mid, m] of all) if (!have.has(mid)) { await Bo(m); st.pulled++; }
+      for (let mid of del) if (have.has(mid)) (await Po()).delete(`mistakes`, mid);
+      if (all.size !== (rm?.data?.mistakes || []).length || [...all.keys()].some((k) => !(rm?.data?.mistakes || []).some((m) => m.id === k))) { await cclWrite(base + `mistakes.json`, { mistakes: [...all.values()] }, rm?.sha); st.pushed++; }
+      let prof = { name: (cclProfiles().find((x) => x.id === id) || {}).name || id, rating: p.rating, pRating: p.pRating, games: p.games, pGames: p.pGames, hist: p.hist, processed: p.processed, deleted: p.deleted, meta: p.meta, puzzles: cclLS.get(pk, {}), updatedAt: p.updatedAt, syncedAt: Date.now() };
+      await cclWrite(base + `profile.json`, prof, rp?.sha);
+      cclSaveProf(p, id, true); cclLS.set(`ccl-lastsync`, { t: Date.now(), ok: true, ...st }); return st;
+    } catch (e) { cclLS.set(`ccl-lastsync`, { t: Date.now(), ok: false, err: String(e.message || e) }); throw e; }
+    finally { cclBusy = false; }
+  }
+  /* --- Giao diện --- */
+  function cclPicker() {
+    let [adding, setAdding] = (0, _.useState)(false), [name, setName] = (0, _.useState)(``), [elo, setElo] = (0, _.useState)(1200), [list, setList] = (0, _.useState)(cclProfiles()), [cfg, setCfg] = (0, _.useState)(false);
+    let last = cclCur();
+    let pick = (id) => { try { localStorage.setItem(`ccl-cur`, id); sessionStorage.setItem(`ccl-picked`, `1`); } catch {} location.reload(); };
+    let add = () => { let n = name.trim(); if (!n) return; let id = cclSlug(n), l = cclProfiles(); if (!l.some((x) => x.id === id)) { l = [...l, { id, name: n, color: [`#a855f7`, `#e11d48`, `#0891b2`, `#ca8a04`][l.length % 4] }]; cclLS.set(`ccl-profiles`, l); let p = cclProf(id); p.rating = elo; p.pRating = elo; p.started = Date.now(); cclSaveProf(p, id); } pick(id); };
+    return cclH(`div`, { className: `ccl-pick` },
+      cclH(`h1`, null, `Chess Coach Lab`), cclH(`p`, null, `Ai đang chơi?`),
+      ...list.map((x) => { let p = cclProf(x.id); return cclH(`button`, { type: `button`, key: x.id, className: `ccl-pcard` + (x.id === last ? ` last` : ``), onClick: () => pick(x.id) }, cclH(`i`, { style: { background: x.color } }, x.name[0]), cclH(`span`, null, cclH(`b`, null, x.name), cclH(`small`, null, `Elo ` + p.rating + ` · ` + p.games + ` ván` + (x.id === last ? ` · lần trước` : ``)))); }),
+      adding ? cclH(`div`, { className: `ccl-v` }, cclH(`input`, { className: `ccl-in`, placeholder: `Tên người chơi`, value: name, onChange: (e) => setName(e.target.value), maxLength: 20 }),
+        cclH(`label`, { className: `ccl-small` }, `Elo ban đầu (ước lượng): `, cclH(`select`, { className: `ccl-sel`, value: elo, onChange: (e) => setElo(+e.target.value) }, ...[800, 1000, 1200, 1400, 1600, 1800].map((v) => cclH(`option`, { value: v, key: v }, v + ` · ` + cclLvName(v))))),
+        cclH(`div`, { className: `ccl-row` }, cclBtn(`Hủy`, () => setAdding(false)), cclBtn(`Tạo và vào`, add, `pri`)))
+        : cclH(`button`, { type: `button`, className: `ccl-btn`, onClick: () => setAdding(true) }, `+ Người mới`),
+      cclH(`button`, { type: `button`, className: `ccl-btn`, onClick: () => setCfg(!cfg) }, `⚙ Đồng bộ GitHub`),
+      cfg ? cclH(cclSyncBox, {}) : null);
+  }
+  function cclSyncBox() {
+    let c0 = cclCfg(), [repo, setRepo] = (0, _.useState)(c0.repo), [token, setToken] = (0, _.useState)(c0.token), [msg, setMsg] = (0, _.useState)(``), [busy, setBusy] = (0, _.useState)(false);
+    let ls = cclLS.get(`ccl-lastsync`, null);
+    let save = () => { cclLS.set(`ccl-cfg`, { repo: repo.trim(), token: token.trim() }); };
+    let run = async () => { save(); setBusy(true); setMsg(`Đang đồng bộ…`); try { let s = await cclSync(); setMsg(`Xong: tải về ` + s.pulled + `, đẩy lên ` + s.pushed + `.`); if (s.pulled && cclCur()) setTimeout(() => location.reload(), 900); } catch (e) { setMsg(`Lỗi: ` + e.message); } setBusy(false); };
+    return cclH(`div`, { className: `ccl-v ccl-syncbox` },
+      cclH(`label`, { className: `ccl-small` }, `Kho GitHub (tên-tài-khoản/tên-kho)`), cclH(`input`, { className: `ccl-in`, value: repo, onChange: (e) => setRepo(e.target.value), autoCapitalize: `none`, autoCorrect: `off` }),
+      cclH(`label`, { className: `ccl-small` }, `Token (chỉ lưu trong máy này)`), cclH(`input`, { className: `ccl-in`, type: `password`, value: token, onChange: (e) => setToken(e.target.value), placeholder: `github_pat_…`, autoCapitalize: `none`, autoCorrect: `off` }),
+      cclH(`div`, { className: `ccl-row` }, cclBtn(`Lưu`, () => { save(); setMsg(`Đã lưu.`); }), cclCur() ? cclBtn(busy ? `Đang chạy…` : `Đồng bộ ngay`, run, `pri`, busy) : null),
+      cclH(`div`, { className: `ccl-small` }, msg || (ls ? (ls.ok ? `Lần đồng bộ gần nhất: ` + new Date(ls.t).toLocaleString(`vi-VN`) : `Lần gần nhất lỗi: ` + ls.err) : `Chưa đồng bộ lần nào.`)));
+  }
+  function cclMenu({ pr, onClose }) {
+    let p = cclProf(), ex = () => { try { sessionStorage.removeItem(`ccl-picked`); } catch {} location.reload(); };
+    return cclH(`div`, { className: `ccl-ov`, onClick: onClose }, cclH(`div`, { className: `ccl-box`, onClick: (e) => e.stopPropagation() },
+      cclH(`h2`, null, pr.name), cclH(`p`, { className: `ccl-small` }, `Elo ván đấu: `, cclH(`b`, null, p.rating), ` (` + p.games + ` ván) · Elo luyện tập: `, cclH(`b`, null, p.pRating), ` (` + p.pGames + ` bài)`),
+      cclH(`p`, { className: `ccl-small` }, `Mức Tự động gợi ý: `, cclH(`b`, null, cclSuggest()), `. Đây là Elo nội bộ của app, chỉ để so sánh tiến bộ.` + (p.games < 20 ? ` Đang ở giai đoạn ước lượng ban đầu.` : ``)),
+      cclH(cclSyncBox, {}),
+      cclH(`div`, { className: `ccl-row` }, cclBtn(`Đổi người`, ex), cclBtn(`Đóng`, onClose, `pri`))));
+  }
+  function cclChip() {
+    let [, tick] = (0, _.useState)(0), [open, setOpen] = (0, _.useState)(false);
+    (0, _.useEffect)(() => { let f = () => tick((x) => x + 1); window.addEventListener(`ccl-prof`, f); return () => window.removeEventListener(`ccl-prof`, f); }, []);
+    let id = cclCur(), pr = cclProfiles().find((x) => x.id === id) || { id, name: id, color: `#64748b` }, p = cclProf();
+    return cclH(_.Fragment, null, cclH(`button`, { type: `button`, className: `ccl-chip`, onClick: () => setOpen(true), "aria-label": `Hồ sơ người chơi` }, cclH(`i`, { style: { background: pr.color } }), cclH(`b`, null, pr.name), cclH(`span`, null, String(p.rating))), open ? cclH(cclMenu, { pr, onClose: () => setOpen(false) }) : null);
+  }
+  function cclRatingCard() {
+    let p = cclProf(), g = p.hist.filter((h) => h.k === `g`).slice(-30), W = 300, H = 70;
+    let pts = g.length > 1 ? (() => { let lo = Math.min(...g.map((h) => h.r)) - 20, hi = Math.max(...g.map((h) => h.r)) + 20; return g.map((h, i) => (i / (g.length - 1) * W).toFixed(1) + `,` + (H - (h.r - lo) / (hi - lo) * H).toFixed(1)).join(` `); })() : ``;
+    return cclH(`div`, { className: `ccl-v ccl-rc` }, cclH(`div`, { className: `ccl-vh` }, cclH(`b`, null, `Elo ván đấu: ` + p.rating), cclH(`span`, null, `Luyện tập: ` + p.pRating)),
+      pts ? cclH(`svg`, { viewBox: `0 0 ` + W + ` ` + H, width: `100%`, height: `70`, preserveAspectRatio: `none` }, cclH(`polyline`, { points: pts, fill: `none`, stroke: `#1d4ed8`, strokeWidth: `2` })) : cclH(`div`, { className: `ccl-small` }, `Chơi thêm vài ván để thấy biểu đồ.`),
+      cclH(`div`, { className: `ccl-small` }, `Mức Tự động đang gợi ý ` + cclSuggest() + ` (` + cclLvName(cclSuggest()) + `). Elo nội bộ của app, ước lượng dần theo từng ván và bài.`));
+  }
+  function cclRoot() {
+    let picked = false; try { picked = !!sessionStorage.getItem(`ccl-picked`) && !!cclCur(); } catch {}
+    let [ready, setReady] = (0, _.useState)(!picked || !cclCfg().token);
+    (0, _.useEffect)(() => { if (picked && !ready) { let done = () => setReady(true), t = setTimeout(done, 9000); cclSync().then(done, done).finally(() => clearTimeout(t)); } }, []);
+    if (!picked) return (0, B.jsx)(cclPicker, {});
+    if (!ready) return cclH(`div`, { className: `ccl-pick` }, cclH(`p`, null, `Đang tải dữ liệu từ GitHub…`));
+    return (0, B.jsx)(es, {});
+  }
 
-  (0, v.createRoot)(document.getElementById(`root`)).render((0, B.jsx)(es, {}));
+  (0, v.createRoot)(document.getElementById(`root`)).render((0, B.jsx)(cclRoot, {}));
 })();
 
 </script>
